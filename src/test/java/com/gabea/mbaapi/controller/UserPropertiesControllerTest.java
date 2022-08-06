@@ -1,7 +1,7 @@
 package com.gabea.mbaapi.controller;
 
-import com.gabea.mbaapi.model.User;
-import com.gabea.mbaapi.service.UserService;
+import com.gabea.mbaapi.model.entities.UserProperties;
+import com.gabea.mbaapi.service.UserPropertiesService;
 import com.gabea.mbaapi.utils.UserBuilder;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -14,27 +14,26 @@ import org.springframework.test.context.junit4.SpringRunner;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 
-import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @RunWith(SpringRunner.class)
-@WebMvcTest(UserController.class)
-public class UserControllerTest {
+@WebMvcTest(UserPropertiesController.class)
+public class UserPropertiesControllerTest {
 
     @Autowired
     private MockMvc mockMvc;
 
     @MockBean
-    private UserService userService;
+    private UserPropertiesService userPropertiesService;
 
     @Test
     public void getAllUsersSuccessfully() throws Exception {
-        Optional<List<User>> userList = Optional.of(UserBuilder.buildUserList());
+        Optional<List<UserProperties>> userList = Optional.of(UserBuilder.buildUserList());
 
-        Mockito.when(userService.findUsers(null)).thenReturn(userList);
+        Mockito.when(userPropertiesService.findUsers(null)).thenReturn(userList);
 
         mockMvc.perform(MockMvcRequestBuilders.get("/api/users/")
                         .contentType(MediaType.APPLICATION_JSON))
@@ -43,8 +42,8 @@ public class UserControllerTest {
 
     @Test
     public void getNoUsers() throws Exception {
-        Optional<List<User>> userList = Optional.empty();
-        Mockito.when(userService.findUsers(null)).thenReturn(userList);
+        Optional<List<UserProperties>> userList = Optional.empty();
+        Mockito.when(userPropertiesService.findUsers(null)).thenReturn(userList);
 
         mockMvc.perform(MockMvcRequestBuilders.get("/api/users/")
                         .contentType(MediaType.APPLICATION_JSON))

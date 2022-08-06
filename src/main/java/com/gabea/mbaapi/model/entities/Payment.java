@@ -1,8 +1,6 @@
-package com.gabea.mbaapi.model;
+package com.gabea.mbaapi.model.entities;
 
 
-import com.fasterxml.jackson.annotation.JsonBackReference;
-import com.fasterxml.jackson.annotation.JsonManagedReference;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -14,7 +12,7 @@ import java.time.Instant;
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
-@Table(name = "tb_payment")
+@Table(name = "payments")
 public class Payment {
 
     @Id
@@ -37,5 +35,5 @@ public class Payment {
 
     @ManyToOne
     @JoinColumn(name = "user_id")
-    private User user;
+    private UserProperties userProperties;
 }

@@ -1,6 +1,6 @@
 package com.gabea.mbaapi.model.response;
 
-import com.gabea.mbaapi.model.User;
+import com.gabea.mbaapi.model.entities.UserProperties;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -11,30 +11,32 @@ import java.util.List;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class UserResponse {
+public class UserResponse extends Response {
 
-    private int code;
-    private String msg;
-    private List<User> data;
+    private List<UserProperties> data;
 
+    public UserResponse(int code, String msg, List<UserProperties> data) {
+        super(code, msg);
+        this.data = data;
+    }
 
-    public static UserResponse success(List<User> data) {
+    public static UserResponse success(List<UserProperties> data) {
         return new UserResponse(200, "SUCCESSFUL", data);
     }
 
-    public static UserResponse successResponseForSingleUser(User user) {
-        List<User> data = new ArrayList<>();
-        data.add(user);
-        return new UserResponse(200, "SUCCESSFULL", data);
+    public static UserResponse successResponseForSingleUser(UserProperties userProperties) {
+        List<UserProperties> data = new ArrayList<>();
+        data.add(userProperties);
+        return new UserResponse(200, "SUCCESSFUL", data);
     }
 
-    public static UserResponse personalizedResponseForSingleUser(User user, int code, String msg) {
-        List<User> data = new ArrayList<>();
-        data.add(user);
+    public static UserResponse personalizedResponseForSingleUser(UserProperties userProperties, int code, String msg) {
+        List<UserProperties> data = new ArrayList<>();
+        data.add(userProperties);
         return new UserResponse(code, msg, data);
     }
 
-    public static UserResponse personalizedResponse(List<User> data, int code, String msg) {
+    public static UserResponse personalizedResponse(List<UserProperties> data, int code, String msg) {
         return new UserResponse(code, msg, data);
     }
 
