@@ -1,5 +1,6 @@
 package com.gabea.mbaapi.controller;
 
+import com.gabea.mbaapi.exceptions.NoUsersFoundException;
 import com.gabea.mbaapi.model.entities.UserProperties;
 import com.gabea.mbaapi.model.response.UserResponse;
 import com.gabea.mbaapi.service.UserPropertiesService;
@@ -29,6 +30,7 @@ public class UserPropertiesController {
     }
 
     @GetMapping("/{id}")
+    @ExceptionHandler(NoUsersFoundException.class)
     public ResponseEntity<UserResponse> getUserById(@PathVariable Integer id) {
         Optional<UserProperties> userOptional = userPropertiesService.findById(id);
 

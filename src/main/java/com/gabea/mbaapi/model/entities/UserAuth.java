@@ -1,6 +1,8 @@
 package com.gabea.mbaapi.model.entities;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonFilter;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.*;
 import org.springframework.lang.Nullable;
 import org.springframework.security.core.GrantedAuthority;
@@ -45,6 +47,12 @@ public class UserAuth {
 
 
     public UserAuth(String email, String password, Collection<? extends GrantedAuthority> mapRolesToAuthorities) {
+    }
+
+    public UserAuth(String email, String password, boolean isAdmin) {
+        this.email = email;
+        this.password = password;
+        this.isAdmin = isAdmin;
     }
 
     public Set<Role> setRolesByAdmin() {

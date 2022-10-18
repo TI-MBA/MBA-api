@@ -2,8 +2,6 @@ package com.gabea.mbaapi.service;
 
 import com.gabea.mbaapi.model.entities.UserAuth;
 import com.gabea.mbaapi.model.entities.UserProperties;
-import com.gabea.mbaapi.repository.UserAuthRepository;
-import com.gabea.mbaapi.repository.UserAuthService;
 import com.gabea.mbaapi.repository.UserPropertiesRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Sort;

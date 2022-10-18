@@ -6,6 +6,7 @@ import com.gabea.mbaapi.model.entities.UserProperties;
 import com.gabea.mbaapi.repository.RoleRepository;
 import com.gabea.mbaapi.repository.UserAuthRepository;
 
+import com.gabea.mbaapi.service.UserAuthService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -14,14 +15,12 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 
 import javax.servlet.http.HttpServletResponse;
 import java.util.Collections;
+import java.util.List;
 import java.util.NoSuchElementException;
 
 @RestController
@@ -33,6 +32,9 @@ public class AuthController {
 
     @Autowired
     private UserAuthRepository userAuthRepository;
+
+    @Autowired
+    private UserAuthService userAuthService;
 
     @Autowired
     private PasswordEncoder passwordEncoder;
@@ -50,13 +52,13 @@ public class AuthController {
             return new ResponseEntity<>("User signed-in successfully!.", HttpStatus.OK);
         } catch (Throwable throwable) {
             //TODO MELHORAR
-            return new ResponseEntity<>("Email or password are wrong", HttpStatus.UNAUTHORIZED);
+            return new ResponseEntity<>(throwable.getMessage(), HttpStatus.UNAUTHORIZED);
         }
 
     }
 
     @PostMapping("/signup")
-    public ResponseEntity<?> registerUser(@RequestBody UserAuth userAuth) {
+    public ResponseEntity<String> registerUser(@RequestBody UserAuth userAuth) {
         try {
             if (userAuthRepository.existsByEmail(userAuth.getEmail())) {
                 return new ResponseEntity<>("Email is already taken!", HttpStatus.BAD_REQUEST);
@@ -81,6 +83,21 @@ public class AuthController {
         } catch (NoSuchElementException e) {
             return new ResponseEntity<>("No Role found", HttpStatus.BAD_REQUEST);
         }
+    }
 
+    @PutMapping("/changePassword")
+    public ResponseEntity<String> changePassword(@RequestBody UserAuth userAuth){
+       try {
+           userAuthService.updatePassword(userAuth);
+           return new ResponseEntity<>("Password updated successfully", HttpStatus.OK);
+
+       } catch (Throwable throwable){
+           return new ResponseEntity<>("Email or password are wrong", HttpStatus.UNAUTHORIZED);
+       }
+    }
+
+    @GetMapping("/users")
+    public ResponseEntity<List<UserAuth>> findAll() {
+        return ResponseEntity.ok(userAuthService.findAll());
     }
 }
