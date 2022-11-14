@@ -1,0 +1,93 @@
+package com.gabea.mbaapi.service;
+
+import com.gabea.mbaapi.exceptions.EmailExistsException;
+import com.gabea.mbaapi.exceptions.NoUsersFoundException;
+import com.gabea.mbaapi.model.dto.UserPropertiesDto;
+import com.gabea.mbaapi.model.entities.Role;
+import com.gabea.mbaapi.model.entities.User;
+import com.gabea.mbaapi.model.enums.InstrumentEnum;
+import com.gabea.mbaapi.model.enums.SituationEnum;
+import com.gabea.mbaapi.repository.RoleRepository;
+import com.gabea.mbaapi.repository.UserAuthRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+
+import java.time.Instant;
+import java.util.Collections;
+import java.util.List;
+import java.util.NoSuchElementException;
+
+@Service
+@RequiredArgsConstructor
+public class UserService {
+
+    private final UserAuthRepository userAuthRepository;
+
+    private final PasswordEncoder passwordEncoder;
+
+    private final RoleRepository roleRepository;
+
+    public List<User> findAll() {
+        return userAuthRepository.findAll();
+    }
+
+    public List<User> findUsersByActive() {
+        return userAuthRepository.findActiveUsers(true);
+    }
+
+    public User findUserAuthById(long id) {
+        return userAuthRepository.findById(id).orElseThrow(NoUsersFoundException::new);
+    }
+
+    public User findUserAuthByEmail(String email) {
+        return userAuthRepository.findByEmail(email).orElseThrow(NoUsersFoundException::new);
+    }
+
+    public User updatePassword(User user) {
+        User originalUser = userAuthRepository.findByEmail(user.getEmail()).orElseThrow(NoUsersFoundException::new);
+        originalUser.setPassword(passwordEncoder.encode(user.getPassword()));
+        return userAuthRepository.save(originalUser);
+    }
+
+    public User create(User user) {
+        if (userAuthRepository.existsByEmail(user.getEmail())) {
+            throw new EmailExistsException("Email already exists");
+        }
+        User newUser = new User();
+        newUser.setAdminLevel(user.getAdminLevel());
+        newUser.setEmail(user.getEmail());
+        newUser.setPassword(passwordEncoder.encode(user.getPassword()));
+        newUser.setCreatedAt(Instant.now());
+
+        Role role = (Role) newUser.setRolesByAdmin().toArray()[0];
+        Role roles = roleRepository.findByName(role.getName()).orElseThrow(NoSuchElementException::new);
+        newUser.setRoles(Collections.singleton(roles));
+
+        return getUserAuth(newUser, user.getName(), user.isActive(), user.isAssociated(),
+                user.getEmail(), user.getInstrument(), user.getSituation());
+    }
+
+    private User getUserAuth(User newUser, String name, boolean active, boolean associated, String email, InstrumentEnum instrument, SituationEnum situation) {
+        newUser.setName(name);
+        newUser.setActive(active);
+        newUser.setAssociated(associated);
+        newUser.setInstrument(instrument);
+        newUser.setSituation(situation);
+
+        return userAuthRepository.save(newUser);
+    }
+
+    public User updateUser(UserPropertiesDto user, long id) {
+      User originalUser = userAuthRepository.findById(id).orElseThrow();
+      originalUser.setUpdatedAt(Instant.now());
+      return getUserAuth(originalUser, user.getName(), user.isActive(), user.isAssociated(), user.getEmail(),
+                    user.getInstrument(), user.getSituation());
+    }
+
+    public void delete(long id) throws NoUsersFoundException {
+        User user = findUserAuthById(id);
+        userAuthRepository.delete(user);
+    }
+
+}

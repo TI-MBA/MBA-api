@@ -1,6 +1,7 @@
 package com.gabea.mbaapi.model.entities;
 
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -23,17 +24,15 @@ public class Payment {
     private String observation;
     @Column(name = "payment_value")
     private double paymentValue;
-    @Column(name = "relative_month")
-    private Integer relativeMonth;
-    @Column(name = "relative_year")
-    private Integer relativeYear;
-
+    @Column(name = "date")
+    private String date;
     @Column(name = "created_at")
     private Instant createdAt;
     @Column(name = "updated_at")
     private Instant updatedAt;
 
     @ManyToOne
-    @JoinColumn(name = "user_id")
-    private UserProperties userProperties;
+    @JoinColumn(name = "user_auth_id")
+    @JsonBackReference
+    private User user;
 }

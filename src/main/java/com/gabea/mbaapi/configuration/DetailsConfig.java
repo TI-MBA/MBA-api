@@ -1,7 +1,7 @@
 package com.gabea.mbaapi.configuration;
 
 import com.gabea.mbaapi.model.entities.Role;
-import com.gabea.mbaapi.model.entities.UserAuth;
+import com.gabea.mbaapi.model.entities.User;
 import com.gabea.mbaapi.repository.UserAuthRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.GrantedAuthority;
@@ -23,9 +23,9 @@ public class DetailsConfig implements UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        UserAuth userAuth = userAuthRepository.findByEmail(username).orElseThrow(() -> new UsernameNotFoundException("User not found!"));
+        User user = userAuthRepository.findByEmail(username).orElseThrow(() -> new UsernameNotFoundException("User not found!"));
 
-        return new org.springframework.security.core.userdetails.User(userAuth.getEmail(), userAuth.getPassword(), mapRolesToAuthorities(userAuth.getRoles()));
+        return new org.springframework.security.core.userdetails.User(user.getEmail(), user.getPassword(), mapRolesToAuthorities(user.getRoles()));
     }
 
     private Collection< ? extends GrantedAuthority> mapRolesToAuthorities(Set<Role> roles){

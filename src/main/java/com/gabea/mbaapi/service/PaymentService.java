@@ -1,33 +1,56 @@
 package com.gabea.mbaapi.service;
 
 import com.gabea.mbaapi.model.entities.Payment;
-import com.gabea.mbaapi.model.entities.UserProperties;
 import com.gabea.mbaapi.repository.PaymentRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 
 @Service
+@RequiredArgsConstructor
 public class PaymentService {
 
     @Autowired
-    PaymentRepository paymentRepository;
+    private final PaymentRepository paymentRepository;
 
-    @Autowired
-    UserPropertiesService userPropertiesService;
+    private final UserService userService;
 
-    public Optional<List<Payment>> findPaymentsByUser(Integer userId) {
-        Optional<UserProperties> userOptional = userPropertiesService.findById(userId);
-        if (userOptional.isPresent()) {
-            return Optional.of(paymentRepository.findByUserPropertiesId(userId));
-        } else {
-            return Optional.empty();
-        }
+    public List<Payment> findPaymentsByUser(long userId) {
+        userService.findUserAuthById(userId); //Throws exception in case it doesnt find the user
+        return paymentRepository.findByUserId(userId);
     }
 
     public List<Payment> findPayments() {
         return paymentRepository.findAll();
+    }
+
+    public Payment createPayment(Payment payment) {
+        if (payment.getCreatedAt() == null){
+            payment.setCreatedAt(Instant.now());
+            payment.setUpdatedAt(Instant.now());
+        }
+
+        return paymentRepository.save(payment);
+    }
+
+    public Payment updatePayment(Payment payment, int id) {
+        Optional<Payment> paymentOptional = paymentRepository.findById(id);
+        Payment oldPayment = paymentOptional.orElseThrow();
+
+        oldPayment.setPaymentValue(payment.getPaymentValue());
+        oldPayment.setUpdatedAt(Instant.now());
+        oldPayment.setObservation(payment.getObservation());
+        oldPayment.setDate(payment.getDate());
+        paymentRepository.save(oldPayment);
+        return oldPayment;
+    }
+
+    public void deletePayment(int id) {
+        Optional<Payment> paymentOptional = paymentRepository.findById(id);
+        paymentRepository.delete(paymentOptional.orElseThrow());
     }
 }
