@@ -12,18 +12,19 @@ import java.util.List;
 @RequiredArgsConstructor
 public class PresenceService {
 
-    private final PresenceRepository rollCallRepository;
+    private final PresenceRepository presenceRepository;
+    private final UserService userService;
 
     public List<Presence> findAll() {
-        return rollCallRepository.findAll();
+        return presenceRepository.findAll();
     }
 
     public List<Presence> findAllByUser(long userId) {
-        return rollCallRepository.findByUserId(userId).orElseThrow();
+        return presenceRepository.findByUserId(userId).orElseThrow();
     }
 
     public Presence findById(int id) {
-        return rollCallRepository.findById(id).orElseThrow(IdNotFoundException::new);
+        return presenceRepository.findById(id).orElseThrow(IdNotFoundException::new);
     }
 
 //    public List<RollCall> findAllWithRehearsals(int userId) {
@@ -31,7 +32,8 @@ public class PresenceService {
 //    }
 
     public Presence create(Presence presence) {
-        return rollCallRepository.save(presence);
+        userService.findUserAuthById(presence.getUser().getId());
+        return presenceRepository.save(presence);
     }
 
     public Presence update(Presence newPresence, int id) {
@@ -39,11 +41,11 @@ public class PresenceService {
         presence.setRehearsal(newPresence.getRehearsal());
         presence.setUser(newPresence.getUser());
 
-        return rollCallRepository.save(presence);
+        return presenceRepository.save(presence);
     }
 
     public void delete(int id) {
         Presence presence = findById(id);
-        rollCallRepository.delete(presence);
+        presenceRepository.delete(presence);
     }
 }

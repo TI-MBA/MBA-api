@@ -1,6 +1,6 @@
 package com.gabea.mbaapi.model.entities;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.*;
 import com.gabea.mbaapi.model.enums.InstrumentEnum;
 import com.gabea.mbaapi.model.enums.SituationEnum;
 import lombok.*;
@@ -58,11 +58,10 @@ public class User {
     private Instant updatedAt;
 
     @OneToMany(mappedBy = "user")
-    @JsonIgnore
     private List<Payment> paymentList = new ArrayList<>();
 
     @OneToMany(mappedBy = "user")
-    @JsonIgnore
+    @JsonBackReference
     private List<Presence> presenceList = new ArrayList<>();
 
     @ManyToMany(fetch = FetchType.LAZY, cascade = { CascadeType.DETACH, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.PERSIST })

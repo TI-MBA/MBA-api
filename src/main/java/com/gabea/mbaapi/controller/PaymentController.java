@@ -1,5 +1,6 @@
 package com.gabea.mbaapi.controller;
 
+import com.gabea.mbaapi.exceptions.IdNotFoundException;
 import com.gabea.mbaapi.exceptions.NoUsersFoundException;
 import com.gabea.mbaapi.model.entities.Payment;
 import com.gabea.mbaapi.model.response.PaymentResponse;
@@ -18,7 +19,7 @@ public class PaymentController {
 
     private final PaymentService paymentService;
 
-    @GetMapping("/{userId}")
+    @GetMapping("/user/{userId}")
     public ResponseEntity<Object> getPaymentsByUser(@PathVariable Integer userId) {
         try {
             return ResponseEntity.ok(paymentService.findPaymentsByUser(userId));
@@ -31,6 +32,16 @@ public class PaymentController {
     @GetMapping
     public ResponseEntity<PaymentResponse> getPayments() {
         return ResponseEntity.ok(PaymentResponse.success(paymentService.findPayments()));
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<Object> getPaymentsByUId(@PathVariable Integer id) {
+        try {
+            return ResponseEntity.ok(paymentService.findPaymentsById(id));
+        } catch (IdNotFoundException e) {
+            return ResponseEntity.badRequest().body("Could not find Id");
+        }
+
     }
 
     @PostMapping

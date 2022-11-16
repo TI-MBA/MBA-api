@@ -27,6 +27,5 @@ public class Presence {
 
     @ManyToOne
     @JoinColumn(name = "user_auth_id")
-    @JsonBackReference
     private User user;
 }

@@ -11,30 +11,30 @@ import javax.validation.Valid;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/rollcall")
+@RequestMapping("/api/presence")
 @RequiredArgsConstructor
 public class PresenceController {
 
-    private final PresenceService rollCallService;
+    private final PresenceService presenceService;
 
     @GetMapping("/{id}")
-    public ResponseEntity<Object> getRollCallById(@PathVariable Integer id) {
+    public ResponseEntity<Object> getPresenceById(@PathVariable Integer id) {
         try {
-            return ResponseEntity.ok(rollCallService.findById(id));
+            return ResponseEntity.ok(presenceService.findById(id));
         } catch (NoUsersFoundException e) {
             return ResponseEntity.badRequest().body("Could not find id");
         }
     }
 
     @GetMapping
-    public ResponseEntity<List<Presence>> getAllRehearsal() {
-        return ResponseEntity.ok(rollCallService.findAll());
+    public ResponseEntity<List<Presence>> getAllPresences() {
+        return ResponseEntity.ok(presenceService.findAll());
     }
 
-    @GetMapping("/{user_id}")
-    public ResponseEntity<Object> getRollCallByUserId(@PathVariable Integer user_id) {
+    @GetMapping("/user/{user_id}")
+    public ResponseEntity<Object> getPresenceByUserId(@PathVariable Integer user_id) {
         try {
-            return ResponseEntity.ok(rollCallService.findAllByUser(user_id));
+            return ResponseEntity.ok(presenceService.findAllByUser(user_id));
         } catch (NoUsersFoundException e) {
             return ResponseEntity.badRequest().body("Could not find id");
         }
@@ -52,7 +52,7 @@ public class PresenceController {
     @PostMapping
     public ResponseEntity<Object> create(@RequestBody @Valid Presence presence) {
         try {
-            return ResponseEntity.ok(rollCallService.create(presence));
+            return ResponseEntity.ok(presenceService.create(presence));
         } catch (Exception e) {
             return ResponseEntity.badRequest().body("Bad request");
         }
@@ -61,7 +61,7 @@ public class PresenceController {
     @PutMapping("/{id}")
     public ResponseEntity<Object> update(@RequestBody @Valid Presence presence, @PathVariable int id) {
         try {
-            return ResponseEntity.ok(rollCallService.update(presence, id));
+            return ResponseEntity.ok(presenceService.update(presence, id));
         } catch (Exception e) {
             return ResponseEntity.badRequest().body("No User found");
         }
@@ -70,8 +70,8 @@ public class PresenceController {
     @DeleteMapping("/{id}")
     public ResponseEntity<Object> delete(@PathVariable int id) {
         try {
-            rollCallService.delete(id);
-            return ResponseEntity.ok("Deleted roll call with id " + id);
+            presenceService.delete(id);
+            return ResponseEntity.ok("Deleted presence with id " + id);
         } catch (Exception e) {
             return ResponseEntity.badRequest().body("No User found");
         }

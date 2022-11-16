@@ -1,5 +1,6 @@
 package com.gabea.mbaapi.service;
 
+import com.gabea.mbaapi.exceptions.IdNotFoundException;
 import com.gabea.mbaapi.model.entities.Payment;
 import com.gabea.mbaapi.repository.PaymentRepository;
 import lombok.RequiredArgsConstructor;
@@ -24,6 +25,12 @@ public class PaymentService {
         return paymentRepository.findByUserId(userId);
     }
 
+    public Payment findPaymentsById(int id) {
+       return paymentRepository.findById(id).orElseThrow(IdNotFoundException::new);
+    }
+
+    //TODO Payment by id
+
     public List<Payment> findPayments() {
         return paymentRepository.findAll();
     }
@@ -33,7 +40,6 @@ public class PaymentService {
             payment.setCreatedAt(Instant.now());
             payment.setUpdatedAt(Instant.now());
         }
-
         return paymentRepository.save(payment);
     }
 
