@@ -1,6 +1,7 @@
 package com.gabea.mbaapi.controller;
 
 import com.gabea.mbaapi.exceptions.NoUsersFoundException;
+import com.gabea.mbaapi.model.dto.PresenceDTO;
 import com.gabea.mbaapi.model.entities.Presence;
 import com.gabea.mbaapi.service.PresenceService;
 import lombok.RequiredArgsConstructor;
@@ -8,7 +9,10 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
+import java.util.ArrayList;
 import java.util.List;
+
+import static com.gabea.mbaapi.model.dto.PresenceDTO.mapperPresenceToDTOList;
 
 @RestController
 @RequestMapping("/api/presence")
@@ -19,22 +23,26 @@ public class PresenceController {
 
     @GetMapping("/{id}")
     public ResponseEntity<Object> getPresenceById(@PathVariable Integer id) {
-        try {
-            return ResponseEntity.ok(presenceService.findById(id));
-        } catch (NoUsersFoundException e) {
-            return ResponseEntity.badRequest().body("Could not find id");
-        }
+        return getObjectResponseEntity(id);
     }
 
     @GetMapping
-    public ResponseEntity<List<Presence>> getAllPresences() {
-        return ResponseEntity.ok(presenceService.findAll());
+    public ResponseEntity<List<PresenceDTO>> getAllPresences() {
+        List<Presence> presenceList = presenceService.findAll();
+        List<PresenceDTO> presenceDTOList = mapperPresenceToDTOList(presenceList);
+        return ResponseEntity.ok(presenceDTOList);
     }
 
-    @GetMapping("/user/{user_id}")
-    public ResponseEntity<Object> getPresenceByUserId(@PathVariable Integer user_id) {
+    @GetMapping("/user/{userId}")
+    public ResponseEntity<Object> getPresenceByUserId(@PathVariable Integer userId) {
+        return getObjectResponseEntity(userId);
+    }
+
+    private ResponseEntity<Object> getObjectResponseEntity(@PathVariable Integer userId) {
         try {
-            return ResponseEntity.ok(presenceService.findAllByUser(user_id));
+            Presence presence = presenceService.findById(userId);
+            PresenceDTO presenceDTO = PresenceDTO.mapperPresenceToDTO(presence);
+            return ResponseEntity.ok(presenceDTO);
         } catch (NoUsersFoundException e) {
             return ResponseEntity.badRequest().body("Could not find id");
         }
@@ -52,7 +60,8 @@ public class PresenceController {
     @PostMapping
     public ResponseEntity<Object> create(@RequestBody @Valid Presence presence) {
         try {
-            return ResponseEntity.ok(presenceService.create(presence));
+            Presence newPresence = presenceService.create(presence);
+            return ResponseEntity.ok(newPresence);
         } catch (Exception e) {
             return ResponseEntity.badRequest().body("Bad request");
         }

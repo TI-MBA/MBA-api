@@ -58,6 +58,7 @@ public class User {
     private Instant updatedAt;
 
     @OneToMany(mappedBy = "user")
+    @JsonIgnore
     private List<Payment> paymentList = new ArrayList<>();
 
     @OneToMany(mappedBy = "user")
