@@ -35,7 +35,7 @@ public class PresenceController {
 
     @GetMapping
     public ResponseEntity<List<PresenceDTO>> getAllPresences() {
-        List<Presence> presenceList = presenceService.findAllWithRehearsals();
+        List<Presence> presenceList = presenceService.findAll();
         List<PresenceDTO> presenceDTOList = mapperPresenceToDTOList(presenceList);
         return ResponseEntity.ok(presenceDTOList);
     }
