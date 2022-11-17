@@ -1,7 +1,6 @@
 package com.gabea.mbaapi.model.enums;
 
 public enum InstrumentEnum {
-
     AGBE,
     AGOGO,
     GONGUE,
@@ -9,5 +8,4 @@ public enum InstrumentEnum {
     ALFAIA,
     APITO,
     CANTO;
-
 }

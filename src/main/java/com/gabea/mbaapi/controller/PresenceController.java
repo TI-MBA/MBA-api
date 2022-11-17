@@ -1,5 +1,6 @@
 package com.gabea.mbaapi.controller;
 
+import com.gabea.mbaapi.exceptions.IdNotFoundException;
 import com.gabea.mbaapi.exceptions.NoUsersFoundException;
 import com.gabea.mbaapi.model.dto.PresenceDTO;
 import com.gabea.mbaapi.model.entities.Presence;
@@ -23,27 +24,28 @@ public class PresenceController {
 
     @GetMapping("/{id}")
     public ResponseEntity<Object> getPresenceById(@PathVariable Integer id) {
-        return getObjectResponseEntity(id);
+        try {
+            Presence presence = presenceService.findById(id);
+            PresenceDTO presenceDTO = PresenceDTO.mapperPresenceToDTO(presence);
+            return ResponseEntity.ok(presenceDTO);
+        } catch (IdNotFoundException e) {
+            return ResponseEntity.badRequest().body("Could not find id");
+        }
     }
 
     @GetMapping
     public ResponseEntity<List<PresenceDTO>> getAllPresences() {
-        List<Presence> presenceList = presenceService.findAll();
+        List<Presence> presenceList = presenceService.findAllWithRehearsals();
         List<PresenceDTO> presenceDTOList = mapperPresenceToDTOList(presenceList);
         return ResponseEntity.ok(presenceDTOList);
     }
 
     @GetMapping("/user/{userId}")
     public ResponseEntity<Object> getPresenceByUserId(@PathVariable Integer userId) {
-        return getObjectResponseEntity(userId);
-    }
-
-    private ResponseEntity<Object> getObjectResponseEntity(@PathVariable Integer userId) {
         try {
-            Presence presence = presenceService.findById(userId);
-            PresenceDTO presenceDTO = PresenceDTO.mapperPresenceToDTO(presence);
+            List<PresenceDTO> presenceDTO = PresenceDTO.mapperPresenceToDTOList(presenceService.findAllByUser(userId));
             return ResponseEntity.ok(presenceDTO);
-        } catch (NoUsersFoundException e) {
+        } catch (IdNotFoundException e) {
             return ResponseEntity.badRequest().body("Could not find id");
         }
     }

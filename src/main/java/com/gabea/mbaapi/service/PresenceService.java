@@ -27,9 +27,9 @@ public class PresenceService {
         return presenceRepository.findById(id).orElseThrow(IdNotFoundException::new);
     }
 
-//    public List<RollCall> findAllWithRehearsals(int userId) {
-//        return rollCallRepository.findAllByRehearsalAndUser(userId);
-//    }
+    public List<Presence> findAllWithRehearsals() {
+        return presenceRepository.findAllInnerJoinRehearsal();
+    }
 
     public Presence create(Presence presence) {
         userService.findUserAuthById(presence.getUser().getId());
