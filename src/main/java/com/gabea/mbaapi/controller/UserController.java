@@ -12,9 +12,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
@@ -59,10 +56,7 @@ public class UserController {
     @ResponseBody
     public ResponseEntity<Object> authenticateUser(@RequestBody UserAuthDto userAuth) {
         try {
-            Authentication authentication = authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(
-                    userAuth.getEmail(), userAuth.getPassword()));
-
-            SecurityContextHolder.getContext().setAuthentication(authentication);
+            userService.authenticate(userAuth.getEmail(), userAuth.getPassword());
             User loggedUser = userService.findUserAuthByEmail(userAuth.getEmail());
             return new ResponseEntity<>(loggedUser, HttpStatus.OK);
         } catch (Throwable throwable) {
@@ -76,22 +70,25 @@ public class UserController {
             User newUser = userService.create(user);
             return new ResponseEntity<>(newUser, HttpStatus.OK);
         } catch (NoSuchElementException e) {
-            return new ResponseEntity("No Role found", HttpStatus.BAD_REQUEST);
+            return new ResponseEntity<>("No Role found", HttpStatus.BAD_REQUEST);
         } catch (EmailExistsException e) {
-            return new ResponseEntity(e.getMessage(), e.getStatus());
+            return new ResponseEntity<>(e.getMessage(), e.getStatus());
+        } catch (Exception e) {
+            return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
         }
     }
 
     @PutMapping("/changePassword")
     public ResponseEntity<Object> changePassword(@RequestBody @Valid UserAuthDto userAuthDto) {
         try {
+            userService.authenticate(userAuthDto.getEmail(), userAuthDto.getPassword());
             User user = userService.findUserAuthByEmail(userAuthDto.getEmail());
-            user.setPassword(userAuthDto.getPassword());
+            user.setPassword(userAuthDto.getNewPassword());
             User newUser = userService.updatePassword(user);
             return ResponseEntity.ok(new UserAuthDto().mapperUserAuthToDto(newUser));
 
         } catch (Throwable throwable) {
-            return new ResponseEntity<>("Email not found", HttpStatus.UNAUTHORIZED);
+            return new ResponseEntity<>(HttpStatus.UNAUTHORIZED);
         }
     }
 
@@ -103,7 +100,7 @@ public class UserController {
             User newUser = userService.updatePassword(user);
             return ResponseEntity.ok(new UserAuthDto().mapperUserAuthToDto(newUser));
         } catch (Throwable throwable) {
-            return new ResponseEntity<>("Email not found", HttpStatus.UNAUTHORIZED);
+            return new ResponseEntity<>(HttpStatus.UNAUTHORIZED);
         }
     }
 

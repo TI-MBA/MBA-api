@@ -10,6 +10,10 @@ import com.gabea.mbaapi.model.enums.SituationEnum;
 import com.gabea.mbaapi.repository.RoleRepository;
 import com.gabea.mbaapi.repository.UserAuthRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -21,6 +25,8 @@ import java.util.NoSuchElementException;
 @Service
 @RequiredArgsConstructor
 public class UserService {
+
+    private final AuthenticationManager authenticationManager;
 
     private final UserAuthRepository userAuthRepository;
 
@@ -38,6 +44,13 @@ public class UserService {
 
     public User findUserAuthById(long id) {
         return userAuthRepository.findById(id).orElseThrow(NoUsersFoundException::new);
+    }
+
+    public void authenticate(String email, String password) {
+        Authentication authentication = authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(
+                email, password));
+
+        SecurityContextHolder.getContext().setAuthentication(authentication);
     }
 
     public User findUserAuthByEmail(String email) {
