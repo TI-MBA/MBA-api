@@ -7,6 +7,8 @@ import com.gabea.mbaapi.model.entities.Rehearsal;
 import com.gabea.mbaapi.model.response.PaymentResponse;
 import com.gabea.mbaapi.service.RehearsalService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -18,6 +20,8 @@ import java.util.List;
 @RequiredArgsConstructor
 public class RehearsalController {
 
+    @Value("${default.token}")
+    private String DEFAULT_TOKEN;
     private final RehearsalService rehearsalService;
 
     @GetMapping("/{id}")
@@ -54,12 +58,17 @@ public class RehearsalController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Object> delete(@PathVariable int id) {
-        try {
-            rehearsalService.delete(id);
-            return ResponseEntity.ok("Deleted rehearsal with id " + id);
-        } catch (IdNotFoundException e) {
-            return ResponseEntity.badRequest().body("Id not found");
+    public ResponseEntity<Object> delete(@PathVariable int id,  @RequestHeader(value="token") String token) {
+        if (token.equals(DEFAULT_TOKEN)) {
+            try {
+                rehearsalService.delete(id);
+                return ResponseEntity.ok("Deleted rehearsal with id " + id);
+            } catch (IdNotFoundException e) {
+                return ResponseEntity.badRequest().body("Id not found");
+            }
+        } else {
+            return new ResponseEntity<>(HttpStatus.UNAUTHORIZED);
         }
+
     }
 }

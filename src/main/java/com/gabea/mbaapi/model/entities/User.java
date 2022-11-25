@@ -78,6 +78,9 @@ public class User {
 
     public Set<Role> setRolesByAdmin() {
         switch (adminLevel) {
+            case 0:
+                this.roles.add(new Role("ROLE_USER"));
+                break;
             case 1:
                 this.roles.add(new Role("ROLE_ADMIN"));
                 break;
@@ -88,7 +91,7 @@ public class User {
                 this.roles.add(new Role("ROLE_ROLL_CALL"));
                 break;
             default:
-                this.roles.add(new Role("ROLE_USER"));
+                this.roles.add(new Role("UNDEFINED"));
                 break;
         }
         return this.roles;

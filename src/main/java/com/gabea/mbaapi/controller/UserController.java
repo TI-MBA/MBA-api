@@ -7,6 +7,7 @@ import com.gabea.mbaapi.model.dto.UserPropertiesDto;
 import com.gabea.mbaapi.model.entities.User;
 import com.gabea.mbaapi.service.UserService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -29,7 +30,11 @@ public class UserController {
 
     private final UserService userService;
 
-    private final String DEFAULT_PASSWORD = "baque123";
+    @Value("${default.password}")
+    private String DEFAULT_PASSWORD;
+
+    @Value("${default.token}")
+    private String DEFAULT_TOKEN;
 
     @GetMapping
     public ResponseEntity<List<User>> findAll() {
@@ -113,14 +118,17 @@ public class UserController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Object> delete(@PathVariable long id) {
-        try {
-            userService.delete(id);
-            return ResponseEntity.accepted().body("Deleted user with Id " + id);
-        } catch (NoUsersFoundException e) {
-            return new ResponseEntity<>("No Users were found with this id", HttpStatus.BAD_REQUEST);
+    public ResponseEntity<Object> delete(@PathVariable long id, @RequestHeader(value="token") String token) {
+        if (token.equals(DEFAULT_TOKEN)) {
+            try {
+                userService.delete(id);
+                return ResponseEntity.accepted().body("Deleted user with Id " + id);
+            } catch (NoUsersFoundException e) {
+                return new ResponseEntity<>("No Users were found with this id", HttpStatus.BAD_REQUEST);
+            }
+        } else {
+            return new ResponseEntity<>(HttpStatus.UNAUTHORIZED);
         }
-
     }
 
 }

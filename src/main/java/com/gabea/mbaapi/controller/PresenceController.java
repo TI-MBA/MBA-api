@@ -6,6 +6,8 @@ import com.gabea.mbaapi.model.dto.PresenceDTO;
 import com.gabea.mbaapi.model.entities.Presence;
 import com.gabea.mbaapi.service.PresenceService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -19,6 +21,9 @@ import static com.gabea.mbaapi.model.dto.PresenceDTO.mapperPresenceToDTOList;
 @RequestMapping("/api/presence")
 @RequiredArgsConstructor
 public class PresenceController {
+
+    @Value("${default.token}")
+    private String DEFAULT_TOKEN;
 
     private final PresenceService presenceService;
 
@@ -79,12 +84,16 @@ public class PresenceController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Object> delete(@PathVariable int id) {
-        try {
-            presenceService.delete(id);
-            return ResponseEntity.ok("Deleted presence with id " + id);
-        } catch (Exception e) {
-            return ResponseEntity.badRequest().body("No User found");
+    public ResponseEntity<Object> delete(@PathVariable int id, @RequestHeader(value="token") String token) {
+        if (token.equals(DEFAULT_TOKEN)) {
+            try {
+                presenceService.delete(id);
+                return ResponseEntity.ok("Deleted presence with id " + id);
+            } catch (Exception e) {
+                return ResponseEntity.badRequest().body("No User found");
+            }
+        } else {
+            return new ResponseEntity<>(HttpStatus.UNAUTHORIZED);
         }
     }
 }

@@ -6,6 +6,8 @@ import com.gabea.mbaapi.model.entities.Payment;
 import com.gabea.mbaapi.model.response.PaymentResponse;
 import com.gabea.mbaapi.service.PaymentService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -16,6 +18,9 @@ import javax.validation.Valid;
 @RequestMapping("/api/payment")
 @RequiredArgsConstructor
 public class PaymentController {
+
+    @Value("${default.token}")
+    private String DEFAULT_TOKEN;
 
     private final PaymentService paymentService;
 
@@ -63,12 +68,16 @@ public class PaymentController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Object> delete(@PathVariable int id) {
-        try {
-            paymentService.deletePayment(id);
-            return ResponseEntity.ok("Deleted payment with id " + id);
-        } catch (Exception e) {
-            return ResponseEntity.badRequest().body("No User found");
+    public ResponseEntity<Object> delete(@PathVariable int id, @RequestHeader(value="token") String token) {
+        if (token.equals(DEFAULT_TOKEN)) {
+            try {
+                paymentService.deletePayment(id);
+                return ResponseEntity.ok("Deleted payment with id " + id);
+            } catch (Exception e) {
+                return ResponseEntity.badRequest().body("No User found");
+            }
+        } else {
+            return new ResponseEntity<>(HttpStatus.UNAUTHORIZED);
         }
     }
 }
