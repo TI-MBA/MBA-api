@@ -6,6 +6,5 @@ public enum InstrumentEnum {
     GONGUE,
     CAIXA,
     ALFAIA,
-    APITO,
     CANTO;
 }
