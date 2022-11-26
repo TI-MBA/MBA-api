@@ -77,15 +77,16 @@ public class UserService {
         Role roles = roleRepository.findByName(role.getName()).orElseThrow(NoSuchElementException::new);
         newUser.setRoles(Collections.singleton(roles));
 
-        return getUserAuth(newUser, user.getName(), user.isActive(), user.isAssociated(), user.getInstrument(), user.getSituation());
+        return getUserAuth(newUser, user.getName(), user.isActive(), user.isAssociated(), user.getInstrument(), user.getSituation(), user.getEmail());
     }
 
-    private User getUserAuth(User newUser, String name, boolean active, boolean associated, InstrumentEnum instrument, SituationEnum situation) {
+    private User getUserAuth(User newUser, String name, boolean active, boolean associated, InstrumentEnum instrument, SituationEnum situation, String email) {
         newUser.setName(name);
         newUser.setActive(active);
         newUser.setAssociated(associated);
         newUser.setInstrument(instrument);
         newUser.setSituation(situation);
+        newUser.setEmail(email);
 
         return userAuthRepository.save(newUser);
     }
@@ -94,7 +95,7 @@ public class UserService {
       User originalUser = userAuthRepository.findById(id).orElseThrow();
       originalUser.setUpdatedAt(Instant.now());
       return getUserAuth(originalUser, user.getName(), user.isActive(), user.isAssociated(),
-                    user.getInstrument(), user.getSituation());
+                    user.getInstrument(), user.getSituation(), user.getEmail());
     }
 
     public void delete(long id) throws NoUsersFoundException {
