@@ -77,11 +77,10 @@ public class UserService {
         Role roles = roleRepository.findByName(role.getName()).orElseThrow(NoSuchElementException::new);
         newUser.setRoles(Collections.singleton(roles));
 
-        return getUserAuth(newUser, user.getName(), user.isActive(), user.isAssociated(),
-                user.getEmail(), user.getInstrument(), user.getSituation());
+        return getUserAuth(newUser, user.getName(), user.isActive(), user.isAssociated(), user.getInstrument(), user.getSituation());
     }
 
-    private User getUserAuth(User newUser, String name, boolean active, boolean associated, String email, InstrumentEnum instrument, SituationEnum situation) {
+    private User getUserAuth(User newUser, String name, boolean active, boolean associated, InstrumentEnum instrument, SituationEnum situation) {
         newUser.setName(name);
         newUser.setActive(active);
         newUser.setAssociated(associated);
@@ -94,7 +93,7 @@ public class UserService {
     public User updateUser(UserPropertiesDto user, long id) {
       User originalUser = userAuthRepository.findById(id).orElseThrow();
       originalUser.setUpdatedAt(Instant.now());
-      return getUserAuth(originalUser, user.getName(), user.isActive(), user.isAssociated(), user.getEmail(),
+      return getUserAuth(originalUser, user.getName(), user.isActive(), user.isAssociated(),
                     user.getInstrument(), user.getSituation());
     }
 

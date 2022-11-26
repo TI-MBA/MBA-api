@@ -7,6 +7,7 @@ import com.gabea.mbaapi.model.dto.UserPropertiesDto;
 import com.gabea.mbaapi.model.entities.User;
 import com.gabea.mbaapi.service.UserService;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -21,9 +22,8 @@ import java.util.NoSuchElementException;
 @RestController
 @RequestMapping("/api/user")
 @RequiredArgsConstructor
+@Slf4j
 public class UserController {
-
-    private final AuthenticationManager authenticationManager;
 
     private final UserService userService;
 
@@ -74,6 +74,7 @@ public class UserController {
         } catch (EmailExistsException e) {
             return new ResponseEntity<>(e.getMessage(), e.getStatus());
         } catch (Exception e) {
+            log.warn(e.getMessage(), e.getCause());
             return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
         }
     }
@@ -88,6 +89,7 @@ public class UserController {
             return ResponseEntity.ok(new UserAuthDto().mapperUserAuthToDto(newUser));
 
         } catch (Throwable throwable) {
+            log.warn(throwable.getMessage(), throwable.getCause());
             return new ResponseEntity<>(HttpStatus.UNAUTHORIZED);
         }
     }
@@ -100,6 +102,7 @@ public class UserController {
             User newUser = userService.updatePassword(user);
             return ResponseEntity.ok(new UserAuthDto().mapperUserAuthToDto(newUser));
         } catch (Throwable throwable) {
+            log.warn(throwable.getMessage(), throwable.getCause());
             return new ResponseEntity<>(HttpStatus.UNAUTHORIZED);
         }
     }
