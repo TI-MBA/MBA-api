@@ -7,12 +7,11 @@ import com.gabea.mbaapi.model.entities.User;
 import com.gabea.mbaapi.model.enums.PresenceType;
 import com.gabea.mbaapi.repository.PresenceRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
-import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -23,7 +22,7 @@ public class PresenceService {
     private final RehearsalService rehearsalService;
 
     public List<Presence> findAll() {
-        return presenceRepository.findAll();
+        return presenceRepository.findAll(Sort.by(Sort.Direction.ASC, "rehearsalDate", "UserName"));
     }
 
     public List<Presence> findAllByUser(long userId) {

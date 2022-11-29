@@ -18,12 +18,12 @@ public interface UserAuthRepository extends JpaRepository<User, Long> {
     List<User> findActiveUsers(@Param("status") Boolean isActive);
 
     @Query(value = "SELECT * FROM user_auth left outer join presence p on user_auth.id = p.user_auth_id " +
-            "WHERE rehearsal_id != ?1 OR rehearsal_id IS NULL;",
+            "WHERE rehearsal_id != ?1 OR rehearsal_id IS NULL ORDER BY user_auth.name ASC;",
             nativeQuery = true)
     Optional<List<User>> findAllInnerJoinPresenceWhereIsNotOnRehearsal(int rehearsalId);
 
     @Query(value = "SELECT * FROM user_auth left outer join presence p on user_auth.id = p.user_auth_id " +
-            "WHERE rehearsal_id = ?1",
+            "WHERE rehearsal_id = ?1 ORDER BY user_auth.name ASC;",
             nativeQuery = true)
     Optional<List<User>> findAllInnerJoinPresenceWhereIsOnRehearsal(int rehearsalId);
 }

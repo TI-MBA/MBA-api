@@ -11,6 +11,7 @@ import com.gabea.mbaapi.model.enums.SituationEnum;
 import com.gabea.mbaapi.repository.RoleRepository;
 import com.gabea.mbaapi.repository.UserAuthRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Sort;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -36,7 +37,7 @@ public class UserService {
     private final RoleRepository roleRepository;
 
     public List<User> findAll() {
-        return userAuthRepository.findAll();
+        return userAuthRepository.findAll(Sort.by(Sort.Direction.ASC, "name"));
     }
 
     public List<User> findUsersByActive() {
