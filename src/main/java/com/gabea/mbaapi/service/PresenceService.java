@@ -2,11 +2,17 @@ package com.gabea.mbaapi.service;
 
 import com.gabea.mbaapi.exceptions.IdNotFoundException;
 import com.gabea.mbaapi.model.entities.Presence;
+import com.gabea.mbaapi.model.entities.Rehearsal;
+import com.gabea.mbaapi.model.entities.User;
+import com.gabea.mbaapi.model.enums.PresenceType;
 import com.gabea.mbaapi.repository.PresenceRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -14,6 +20,7 @@ public class PresenceService {
 
     private final PresenceRepository presenceRepository;
     private final UserService userService;
+    private final RehearsalService rehearsalService;
 
     public List<Presence> findAll() {
         return presenceRepository.findAll();
@@ -47,5 +54,13 @@ public class PresenceService {
     public void delete(int id) {
         Presence presence = findById(id);
         presenceRepository.delete(presence);
+    }
+
+    public List<Presence> saveAllAbsentPresences(int rehearsalId, PresenceType presenceType) {
+        List<User> userList = userService.findAllUsersWithNoPresenceOnRehearsal(rehearsalId);
+        List<Presence> presenceList = new ArrayList<>();
+        Rehearsal rehearsal = rehearsalService.findById(rehearsalId);
+        userList.forEach(user -> presenceList.add(new Presence(presenceType, rehearsal,  user)));
+        return presenceRepository.saveAll(presenceList);
     }
 }

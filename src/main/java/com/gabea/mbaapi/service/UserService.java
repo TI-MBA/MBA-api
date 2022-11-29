@@ -1,6 +1,7 @@
 package com.gabea.mbaapi.service;
 
 import com.gabea.mbaapi.exceptions.EmailExistsException;
+import com.gabea.mbaapi.exceptions.IdNotFoundException;
 import com.gabea.mbaapi.exceptions.NoUsersFoundException;
 import com.gabea.mbaapi.model.dto.UserPropertiesDto;
 import com.gabea.mbaapi.model.entities.Role;
@@ -101,6 +102,14 @@ public class UserService {
     public void delete(long id) throws NoUsersFoundException {
         User user = findUserAuthById(id);
         userAuthRepository.delete(user);
+    }
+
+    public List<User> findAllUsersWithNoPresenceOnRehearsal(int rehearsalId) {
+        return userAuthRepository.findAllInnerJoinPresenceWhereIsNotOnRehearsal(rehearsalId).orElseThrow(IdNotFoundException::new);
+    }
+
+    public List<User> findAllUsersWithPresenceOnRehearsal(int rehearsalId) {
+        return userAuthRepository.findAllInnerJoinPresenceWhereIsOnRehearsal(rehearsalId).orElseThrow(IdNotFoundException::new);
     }
 
 }

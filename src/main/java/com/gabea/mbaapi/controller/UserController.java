@@ -1,6 +1,7 @@
 package com.gabea.mbaapi.controller;
 
 import com.gabea.mbaapi.exceptions.EmailExistsException;
+import com.gabea.mbaapi.exceptions.IdNotFoundException;
 import com.gabea.mbaapi.exceptions.NoUsersFoundException;
 import com.gabea.mbaapi.model.dto.UserAuthDto;
 import com.gabea.mbaapi.model.dto.UserPropertiesDto;
@@ -49,6 +50,30 @@ public class UserController {
             return ResponseEntity.ok(userService.findUserAuthById(id));
         } catch (Exception e) {
             return new ResponseEntity<>("Id was not found", HttpStatus.BAD_REQUEST);
+        }
+    }
+
+    @GetMapping("/absentRehearsal/{rehearsalId}")
+    public ResponseEntity<Object> findAllAbsentOnRehearsal(@PathVariable int rehearsalId) {
+        try {
+            return ResponseEntity.ok(userService.findAllUsersWithNoPresenceOnRehearsal(rehearsalId));
+        } catch (IdNotFoundException e) {
+            return new ResponseEntity<>("Id was not found", HttpStatus.BAD_REQUEST);
+        } catch (Exception e) {
+            log.warn(e.getMessage());
+            return ResponseEntity.badRequest().body("Bad request");
+        }
+    }
+
+    @GetMapping("/presentRehearsal/{rehearsalId}")
+    public ResponseEntity<Object> findAllPresentOnRehearsal(@PathVariable int rehearsalId) {
+        try {
+            return ResponseEntity.ok(userService.findAllUsersWithPresenceOnRehearsal(rehearsalId));
+        } catch (IdNotFoundException e) {
+            return new ResponseEntity<>("Id was not found", HttpStatus.BAD_REQUEST);
+        } catch (Exception e) {
+            log.warn(e.getMessage());
+            return ResponseEntity.badRequest().body("Bad request");
         }
     }
 

@@ -4,6 +4,7 @@ import com.gabea.mbaapi.exceptions.IdNotFoundException;
 import com.gabea.mbaapi.exceptions.NoUsersFoundException;
 import com.gabea.mbaapi.model.dto.PresenceDTO;
 import com.gabea.mbaapi.model.entities.Presence;
+import com.gabea.mbaapi.model.enums.PresenceType;
 import com.gabea.mbaapi.service.PresenceService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
@@ -55,14 +56,14 @@ public class PresenceController {
         }
     }
 
-//    @GetMapping("/rehearsal/{user_id}")
-//    public ResponseEntity<Object> getRollCallByRehearsalAndUserId(@PathVariable Integer user_id) {
-//        try {
-//            return ResponseEntity.ok(rollCallService.findAllWithRehearsals(user_id));
-//        } catch (NoUsersFoundException e) {
-//            return ResponseEntity.badRequest().body("Could not find id");
-//        }
-//    }
+    @PostMapping("/absentRehearsal/{rehearsalId}")
+    public ResponseEntity<Object> getRollCallByRehearsalAndUserId(@PathVariable Integer rehearsalId) {
+        try {
+            return ResponseEntity.ok(presenceService.saveAllAbsentPresences(rehearsalId, PresenceType.ABSENT));
+        } catch (IdNotFoundException e) {
+            return ResponseEntity.badRequest().body("Could not find id");
+        }
+    }
 
     @PostMapping
     public ResponseEntity<Object> create(@RequestBody @Valid Presence presence) {

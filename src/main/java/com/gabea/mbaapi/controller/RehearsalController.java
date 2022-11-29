@@ -31,7 +31,6 @@ public class RehearsalController {
         } catch (IdNotFoundException e) {
             return ResponseEntity.badRequest().body("Id not found");
         }
-
     }
 
     @GetMapping
@@ -69,6 +68,5 @@ public class RehearsalController {
         } else {
             return new ResponseEntity<>(HttpStatus.UNAUTHORIZED);
         }
-
     }
 }

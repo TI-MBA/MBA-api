@@ -16,9 +16,7 @@ public interface PresenceRepository extends JpaRepository<Presence, Integer> {
 
     Optional<List<Presence>> findByUserId(long integer);
 
-    Optional<Rehearsal> findByRehearsalId(int id);
-
-    @Query(value = "SELECT * FROM presence inner join rehearsal r on presence.rehearsal_id = r.id",
+    @Query(value = "SELECT * FROM presence p inner join rehearsal r on presence.rehearsal_id = r.id",
     nativeQuery = true)
     List<Presence> findAllInnerJoinRehearsal();
 }

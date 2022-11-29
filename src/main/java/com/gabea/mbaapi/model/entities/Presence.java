@@ -28,4 +28,10 @@ public class Presence {
     @ManyToOne
     @JoinColumn(name = "user_auth_id")
     private User user;
+
+    public Presence(PresenceType presenceType, Rehearsal rehearsal, User user) {
+        this.type = presenceType;
+        this.rehearsal = rehearsal;
+        this.user = user;
+    }
 }
