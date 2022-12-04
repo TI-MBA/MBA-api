@@ -1,8 +1,7 @@
 package com.gabea.mbaapi.controller;
 
 import com.gabea.mbaapi.exceptions.IdNotFoundException;
-import com.gabea.mbaapi.exceptions.NoUsersFoundException;
-import com.gabea.mbaapi.model.dto.PresenceDTO;
+import com.gabea.mbaapi.model.dto.PresenceDto;
 import com.gabea.mbaapi.model.entities.Presence;
 import com.gabea.mbaapi.model.enums.PresenceType;
 import com.gabea.mbaapi.service.PresenceService;
@@ -13,10 +12,9 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
-import java.util.ArrayList;
 import java.util.List;
 
-import static com.gabea.mbaapi.model.dto.PresenceDTO.mapperPresenceToDTOList;
+import static com.gabea.mbaapi.model.dto.PresenceDto.mapperPresenceToDTOList;
 
 @RestController
 @RequestMapping("/api/presence")
@@ -32,7 +30,7 @@ public class PresenceController {
     public ResponseEntity<Object> getPresenceById(@PathVariable Integer id) {
         try {
             Presence presence = presenceService.findById(id);
-            PresenceDTO presenceDTO = PresenceDTO.mapperPresenceToDTO(presence);
+            PresenceDto presenceDTO = PresenceDto.mapperPresenceToDTO(presence);
             return ResponseEntity.ok(presenceDTO);
         } catch (IdNotFoundException e) {
             return ResponseEntity.badRequest().body("Could not find id");
@@ -40,16 +38,16 @@ public class PresenceController {
     }
 
     @GetMapping
-    public ResponseEntity<List<PresenceDTO>> getAllPresences() {
+    public ResponseEntity<List<PresenceDto>> getAllPresences() {
         List<Presence> presenceList = presenceService.findAll();
-        List<PresenceDTO> presenceDTOList = mapperPresenceToDTOList(presenceList);
-        return ResponseEntity.ok(presenceDTOList);
+        List<PresenceDto> presenceDtoList = mapperPresenceToDTOList(presenceList);
+        return ResponseEntity.ok(presenceDtoList);
     }
 
     @GetMapping("/user/{userId}")
     public ResponseEntity<Object> getPresenceByUserId(@PathVariable Integer userId) {
         try {
-            List<PresenceDTO> presenceDTO = PresenceDTO.mapperPresenceToDTOList(presenceService.findAllByUser(userId));
+            List<PresenceDto> presenceDTO = PresenceDto.mapperPresenceToDTOList(presenceService.findAllByUser(userId));
             return ResponseEntity.ok(presenceDTO);
         } catch (IdNotFoundException e) {
             return ResponseEntity.badRequest().body("Could not find id");

@@ -3,6 +3,7 @@ package com.gabea.mbaapi.service;
 import com.gabea.mbaapi.exceptions.EmailExistsException;
 import com.gabea.mbaapi.exceptions.IdNotFoundException;
 import com.gabea.mbaapi.exceptions.NoUsersFoundException;
+import com.gabea.mbaapi.model.dto.UserPresenceDto;
 import com.gabea.mbaapi.model.dto.UserPropertiesDto;
 import com.gabea.mbaapi.model.entities.Role;
 import com.gabea.mbaapi.model.entities.User;
@@ -109,7 +110,7 @@ public class UserService {
         return userAuthRepository.findAllInnerJoinPresenceWhereIsNotOnRehearsal(rehearsalId).orElseThrow(IdNotFoundException::new);
     }
 
-    public List<User> findAllUsersWithPresenceOnRehearsal(int rehearsalId) {
+    public List<UserPresenceDto> findAllUsersWithPresenceOnRehearsal(int rehearsalId) {
         return userAuthRepository.findAllInnerJoinPresenceWhereIsOnRehearsal(rehearsalId).orElseThrow(IdNotFoundException::new);
     }
 

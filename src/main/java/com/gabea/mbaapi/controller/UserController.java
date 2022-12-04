@@ -65,7 +65,7 @@ public class UserController {
         }
     }
 
-    @GetMapping("/presentRehearsal/{rehearsalId}")
+    @GetMapping("/relatedRehearsal/{rehearsalId}")
     public ResponseEntity<Object> findAllPresentOnRehearsal(@PathVariable int rehearsalId) {
         try {
             return ResponseEntity.ok(userService.findAllUsersWithPresenceOnRehearsal(rehearsalId));
