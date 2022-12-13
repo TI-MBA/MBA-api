@@ -44,6 +44,7 @@ public class PresenceService {
 
     public Presence update(Presence newPresence, int id) {
         Presence presence = findById(id);
+        presence.setType(newPresence.getType());
         presence.setRehearsal(newPresence.getRehearsal());
         presence.setUser(newPresence.getUser());
 
