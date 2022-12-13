@@ -1,13 +1,13 @@
 package com.gabea.mbaapi.service;
 
 import com.gabea.mbaapi.exceptions.IdNotFoundException;
+import com.gabea.mbaapi.model.dto.PresenceDto;
 import com.gabea.mbaapi.model.entities.Presence;
 import com.gabea.mbaapi.model.entities.Rehearsal;
 import com.gabea.mbaapi.model.entities.User;
 import com.gabea.mbaapi.model.enums.PresenceType;
 import com.gabea.mbaapi.repository.PresenceRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -21,15 +21,15 @@ public class PresenceService {
     private final UserService userService;
     private final RehearsalService rehearsalService;
 
-    public List<Presence> findAll() {
-        return presenceRepository.findAll(Sort.by(Sort.Direction.ASC, "rehearsalDate", "UserName"));
+    public List<PresenceDto> findAll() {
+        return presenceRepository.findAllPresences();
     }
 
-    public List<Presence> findAllByUser(long userId) {
+    public List<PresenceDto> findAllByUser(long userId) {
         return presenceRepository.findByUserId(userId).orElseThrow();
     }
 
-    public Presence findById(int id) {
+    public PresenceDto findById(int id) {
         return presenceRepository.findById(id).orElseThrow(IdNotFoundException::new);
     }
 
@@ -43,17 +43,26 @@ public class PresenceService {
     }
 
     public Presence update(Presence newPresence, int id) {
-        Presence presence = findById(id);
-        presence.setType(newPresence.getType());
-        presence.setRehearsal(newPresence.getRehearsal());
-        presence.setUser(newPresence.getUser());
+        try {
+            Presence presence = presenceRepository.getById(id);
+            presence.setType(newPresence.getType());
+            presence.setRehearsal(newPresence.getRehearsal());
+            presence.setUser(newPresence.getUser());
 
-        return presenceRepository.save(presence);
+            return presenceRepository.save(presence);
+        } catch (Exception e) {
+            throw new IdNotFoundException();
+        }
     }
 
     public void delete(int id) {
-        Presence presence = findById(id);
-        presenceRepository.delete(presence);
+        try {
+            Presence presence = presenceRepository.getById(id);
+            presenceRepository.delete(presence);
+        } catch (Exception e) {
+            throw new IdNotFoundException();
+        }
+
     }
 
     public List<Presence> saveAllAbsentPresences(int rehearsalId, PresenceType presenceType) {

@@ -12,7 +12,6 @@ import org.springframework.web.bind.annotation.*;
 import javax.validation.Valid;
 import java.util.List;
 
-import static com.gabea.mbaapi.model.dto.PresenceDto.mapperPresenceToDTOList;
 
 @RestController
 @RequestMapping("/api/presence")
@@ -24,9 +23,8 @@ public class PresenceController {
     @GetMapping("/{id}")
     public ResponseEntity<Object> getPresenceById(@PathVariable Integer id) {
         try {
-            Presence presence = presenceService.findById(id);
-            PresenceDto presenceDTO = PresenceDto.mapperPresenceToDTO(presence);
-            return ResponseEntity.ok(presenceDTO);
+            PresenceDto presence = presenceService.findById(id);
+            return ResponseEntity.ok(presence);
         } catch (IdNotFoundException e) {
             return ResponseEntity.badRequest().body("Could not find id");
         }
@@ -34,15 +32,14 @@ public class PresenceController {
 
     @GetMapping
     public ResponseEntity<List<PresenceDto>> getAllPresences() {
-        List<Presence> presenceList = presenceService.findAll();
-        List<PresenceDto> presenceDtoList = mapperPresenceToDTOList(presenceList);
+        List<PresenceDto> presenceDtoList = presenceService.findAll();
         return ResponseEntity.ok(presenceDtoList);
     }
 
     @GetMapping("/user/{userId}")
     public ResponseEntity<Object> getPresenceByUserId(@PathVariable Integer userId) {
         try {
-            List<PresenceDto> presenceDTO = PresenceDto.mapperPresenceToDTOList(presenceService.findAllByUser(userId));
+            List<PresenceDto> presenceDTO = presenceService.findAllByUser(userId);
             return ResponseEntity.ok(presenceDTO);
         } catch (IdNotFoundException e) {
             return ResponseEntity.badRequest().body("Could not find id");
