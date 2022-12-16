@@ -1,5 +1,6 @@
 package com.gabea.mbaapi.repository;
 
+import com.gabea.mbaapi.model.dto.SimpleUserDto;
 import com.gabea.mbaapi.model.dto.UserPresenceDto;
 import com.gabea.mbaapi.model.entities.User;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -18,10 +19,15 @@ public interface UserAuthRepository extends JpaRepository<User, Long> {
     @Query("SELECT u from User u WHERE (:status is null or u.isActive = :status) ORDER BY u.name ASC ")
     List<User> findActiveUsers(@Param("status") Boolean isActive);
 
-    @Query(value = "SELECT * FROM user_auth left outer join presence p on user_auth.id = p.user_auth_id " +
-            "WHERE rehearsal_id != ?1 OR rehearsal_id IS NULL ORDER BY user_auth.name ASC;",
+    @Query(value = "SELECT u.id, u.instrument, u.name\n" +
+            "    FROM user_auth u left join presence p on u.id = p.user_auth_id where u.id not in\n" +
+            "(\n" +
+            "SELECT p2.user_auth_id from rehearsal\n" +
+            "INNER JOIN presence p2 on rehearsal.id = p2.rehearsal_id\n" +
+            "WHERE rehearsal_id = ?1\n" +
+            ") GROUP BY u.id, u.email, u.name;",
             nativeQuery = true)
-    Optional<List<User>> findAllInnerJoinPresenceWhereIsNotOnRehearsal(int rehearsalId);
+    Optional<List<SimpleUserDto>> findAllInnerJoinPresenceWhereIsNotOnRehearsal(int rehearsalId);
 
     @Query(value = "SELECT p.id as presenceId, u.id as userId, u.name as name, u.instrument as instrument, p.type as presenceType FROM user_auth u left outer join presence p on u.id = p.user_auth_id " +
             "WHERE rehearsal_id = ?1 ORDER BY u.name ASC;",
