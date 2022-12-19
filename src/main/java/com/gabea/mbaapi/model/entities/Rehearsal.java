@@ -22,5 +22,6 @@ public class Rehearsal {
     private String date;
 
     @OneToMany(mappedBy = "rehearsal")
+    @JsonIgnore
     private List<Presence> presenceList = new ArrayList<>();
 }
