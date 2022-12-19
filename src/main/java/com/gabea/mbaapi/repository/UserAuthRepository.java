@@ -25,7 +25,7 @@ public interface UserAuthRepository extends JpaRepository<User, Long> {
             "SELECT p2.user_auth_id from rehearsal\n" +
             "INNER JOIN presence p2 on rehearsal.id = p2.rehearsal_id\n" +
             "WHERE rehearsal_id = ?1\n" +
-            ") GROUP BY u.id, u.email, u.name;",
+            ") GROUP BY u.id, u.email, u.name ORDER BY u.name ASC;",
             nativeQuery = true)
     Optional<List<SimpleUserDto>> findAllInnerJoinPresenceWhereIsNotOnRehearsal(int rehearsalId);
 
