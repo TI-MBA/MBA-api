@@ -90,6 +90,9 @@ public class User {
             case 3:
                 this.roles.add(new Role("ROLE_ROLL_CALL"));
                 break;
+            case 4:
+                this.roles.add(new Role("ROLE_EVENTS"));
+                break;
             default:
                 this.roles.add(new Role("UNDEFINED"));
                 break;
