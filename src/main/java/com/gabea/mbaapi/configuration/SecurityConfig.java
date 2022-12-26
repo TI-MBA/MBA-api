@@ -19,6 +19,8 @@ import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurerAdapter;
 
+import java.util.List;
+
 @Configuration
 @EnableWebSecurity
 @EnableGlobalAuthentication
@@ -34,18 +36,17 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
 
     @Override
     protected void configure(HttpSecurity http) throws Exception {
+        CorsConfiguration corsConfiguration = new CorsConfiguration();
+        corsConfiguration.setAllowedHeaders(List.of("Authorization", "Cache-Control", "Content-Type"));
+        corsConfiguration.setAllowedOrigins(List.of("http://localhots:8080/**", "https://baque-alagoano.herokuapp.com/**"));
+        corsConfiguration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "DELETE"));
+        corsConfiguration.setAllowCredentials(true);
+        corsConfiguration.setExposedHeaders(List.of("Authorization"));
+
         http
-                .cors().and()
+                .cors().configurationSource(request -> corsConfiguration).and()
                 .csrf().disable()
                 .authorizeRequests().anyRequest().permitAll();
-    }
-
-    @Bean
-    public CorsConfigurationSource corsConfigurationSource() {
-        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
-        source.registerCorsConfiguration("http://localhost:8080/**", new CorsConfiguration().applyPermitDefaultValues());
-        source.registerCorsConfiguration("https://baque-alagoano.herokuapp.com/**", new CorsConfiguration().applyPermitDefaultValues());
-        return source;
     }
 
     @Override
