@@ -43,7 +43,8 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
-        source.registerCorsConfiguration("/**", new CorsConfiguration().applyPermitDefaultValues());
+        source.registerCorsConfiguration("http://localhost:8080/**", new CorsConfiguration().applyPermitDefaultValues());
+        source.registerCorsConfiguration("https://baque-alagoano.herokuapp.com/**", new CorsConfiguration().applyPermitDefaultValues());
         return source;
     }
 
