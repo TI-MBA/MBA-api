@@ -29,8 +29,6 @@ public class PaymentService {
        return paymentRepository.findById(id).orElseThrow(IdNotFoundException::new);
     }
 
-    //TODO Payment by id
-
     public List<Payment> findPayments() {
         return paymentRepository.findAll();
     }
@@ -46,7 +44,7 @@ public class PaymentService {
     public Payment updatePayment(Payment payment, int id) {
         Optional<Payment> paymentOptional = paymentRepository.findById(id);
         Payment oldPayment = paymentOptional.orElseThrow();
-
+        oldPayment.setPaymentDate(payment.getPaymentDate());
         oldPayment.setPaymentValue(payment.getPaymentValue());
         oldPayment.setUpdatedAt(Instant.now());
         oldPayment.setObservation(payment.getObservation());

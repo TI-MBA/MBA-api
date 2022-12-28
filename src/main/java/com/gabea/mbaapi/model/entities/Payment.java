@@ -8,6 +8,7 @@ import lombok.NoArgsConstructor;
 
 import javax.persistence.*;
 import java.time.Instant;
+import java.util.Date;
 
 @Data
 @NoArgsConstructor
@@ -24,6 +25,8 @@ public class Payment {
     private String observation;
     @Column(name = "payment_value")
     private double paymentValue;
+    @Column(columnDefinition="DATE default CURRENT_DATE")
+    private Date paymentDate;
     @Column(name = "date")
     private String date;
     @Column(name = "created_at")
