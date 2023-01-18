@@ -15,20 +15,20 @@ public interface PresenceRepository extends JpaRepository<Presence, Integer> {
 
 //    List<RollCall> findAllByRehearsalAndUser(@Param("user") int userAuthId);
 
-    @Query(value = "SELECT presence.id as id, presence.type as type, ua.name as userName, r.date as rehearsalDate FROM presence " +
+    @Query(value = "SELECT presence.id as id, presence.type as type, ua.name as userName, to_char(r.date at time zone 'UTC', 'YYYY-MM-DD\"T\"HH24:MI:SS\"Z\"') as rehearsalDate FROM presence " +
             "inner join rehearsal r on r.id = presence.rehearsal_id " +
             "inner join user_auth ua on presence.user_auth_id = ua.id ",
             nativeQuery = true)
     List<PresenceDto> findAllPresences();
 
-    @Query(value = "SELECT presence.id as id, presence.type as type, ua.name as userName, r.date as rehearsalDate FROM presence " +
+    @Query(value = "SELECT presence.id as id, presence.type as type, ua.name as userName, to_char(r.date at time zone 'UTC', 'YYYY-MM-DD\"T\"HH24:MI:SS\"Z\"') as rehearsalDate FROM presence " +
             "inner join rehearsal r on r.id = presence.rehearsal_id " +
             "inner join user_auth ua on presence.user_auth_id = ua.id " +
             "WHERE ua.id = ?1",
             nativeQuery = true)
     Optional<List<PresenceDto>> findByUserId(long integer);
 
-    @Query(value = "SELECT presence.id as id, presence.type as type, ua.name as userName, r.date as rehearsalDate FROM presence " +
+    @Query(value = "SELECT presence.id as id, presence.type as type, ua.name as userName, to_char(r.date at time zone 'UTC', 'YYYY-MM-DD\"T\"HH24:MI:SS\"Z\"') as rehearsalDate FROM presence " +
             "inner join rehearsal r on r.id = presence.rehearsal_id " +
             "inner join user_auth ua on presence.user_auth_id = ua.id " +
             "WHERE presence.id = ?1",

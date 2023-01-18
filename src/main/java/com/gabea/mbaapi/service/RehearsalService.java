@@ -2,11 +2,13 @@ package com.gabea.mbaapi.service;
 
 import com.gabea.mbaapi.exceptions.IdNotFoundException;
 import com.gabea.mbaapi.model.entities.Rehearsal;
+import com.gabea.mbaapi.model.entities.User;
 import com.gabea.mbaapi.repository.RehearsalRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor

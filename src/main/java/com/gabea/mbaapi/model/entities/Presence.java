@@ -1,7 +1,5 @@
 package com.gabea.mbaapi.model.entities;
 
-import com.fasterxml.jackson.annotation.JsonBackReference;
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.gabea.mbaapi.model.enums.PresenceType;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -23,7 +21,6 @@ public class Presence {
 
     @ManyToOne
     @JoinColumn(name = "rehearsal_id")
-    @JsonIgnore
     private Rehearsal rehearsal;
 
     @ManyToOne
