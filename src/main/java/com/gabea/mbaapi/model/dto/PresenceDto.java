@@ -6,6 +6,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.Date;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -13,6 +14,6 @@ public interface PresenceDto {
 
     int getId();
     PresenceType getType();
-    String getRehearsalDate();
+    Date getRehearsalDate();
     String getUserName();
 }

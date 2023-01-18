@@ -70,7 +70,7 @@ public class PresenceController {
         try {
             return ResponseEntity.ok(presenceService.update(presence, id));
         } catch (Exception e) {
-            return ResponseEntity.badRequest().body("No User found");
+            return ResponseEntity.badRequest().body("No Presence found");
         }
     }
 
@@ -80,7 +80,7 @@ public class PresenceController {
             presenceService.delete(id);
             return ResponseEntity.ok("Deleted presence with id " + id);
         } catch (Exception e) {
-            return ResponseEntity.badRequest().body("No User found");
+            return ResponseEntity.badRequest().body("No Presence found");
         }
     }
 }

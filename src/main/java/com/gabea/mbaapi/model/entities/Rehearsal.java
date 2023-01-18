@@ -4,13 +4,17 @@ import com.fasterxml.jackson.annotation.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.DynamicUpdate;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import javax.persistence.*;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
 @Entity
 @Data
+@DynamicUpdate
 @AllArgsConstructor
 @NoArgsConstructor
 public class Rehearsal {
@@ -19,7 +23,8 @@ public class Rehearsal {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
 
-    private String date;
+    @DateTimeFormat(pattern="yyyy/MM/dd")
+    private Date date;
 
     @OneToMany(mappedBy = "rehearsal")
     @JsonIgnore
