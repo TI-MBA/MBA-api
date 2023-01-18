@@ -23,7 +23,7 @@ public class Rehearsal {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
 
-    @DateTimeFormat(pattern="yyyy/MM/dd")
+    @DateTimeFormat(pattern="yyyy-MM-dd'T'HH:mm:ss.SSS")
     private Date date;
 
     @OneToMany(mappedBy = "rehearsal")
