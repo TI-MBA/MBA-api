@@ -1,4 +1,4 @@
-package com.gabea.mbaapi.model.dto;
+package com.gabea.mbaapi.model.dto.impl;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonView;
 import com.gabea.mbaapi.model.entities.User;

@@ -1,5 +1,7 @@
 package com.gabea.mbaapi.model.entities;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.gabea.mbaapi.model.enums.PresenceType;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -19,11 +21,11 @@ public class Presence {
 
     private PresenceType type;
 
-    @ManyToOne
+    @ManyToOne()
     @JoinColumn(name = "rehearsal_id")
     private Rehearsal rehearsal;
 
-    @ManyToOne
+    @ManyToOne()
     @JoinColumn(name = "user_auth_id")
     private User user;
 
@@ -31,5 +33,9 @@ public class Presence {
         this.type = presenceType;
         this.rehearsal = rehearsal;
         this.user = user;
+    }
+
+    public Presence(PresenceType type) {
+        this.type = type;
     }
 }

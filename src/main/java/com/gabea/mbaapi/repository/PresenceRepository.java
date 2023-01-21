@@ -13,8 +13,6 @@ import java.util.Optional;
 @Repository
 public interface PresenceRepository extends JpaRepository<Presence, Integer> {
 
-//    List<RollCall> findAllByRehearsalAndUser(@Param("user") int userAuthId);
-
     @Query(value = "SELECT presence.id as id, presence.type as type, ua.name as userName, to_char(r.date at time zone 'UTC', 'yyyy-MM-dd\"T\"HH:mm:ss.SSS') as rehearsalDate FROM presence " +
             "inner join rehearsal r on r.id = presence.rehearsal_id " +
             "inner join user_auth ua on presence.user_auth_id = ua.id ORDER BY rehearsalDate DESC",

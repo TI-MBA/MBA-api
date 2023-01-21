@@ -6,6 +6,7 @@ import com.gabea.mbaapi.model.entities.Presence;
 import com.gabea.mbaapi.model.enums.PresenceType;
 import com.gabea.mbaapi.service.PresenceService;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -16,6 +17,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/presence")
 @RequiredArgsConstructor
+@Slf4j
 public class PresenceController {
 
     private final PresenceService presenceService;
@@ -56,11 +58,12 @@ public class PresenceController {
     }
 
     @PostMapping
-    public ResponseEntity<Object> create(@RequestBody @Valid Presence presence) {
+    public ResponseEntity<Object> create(@RequestBody Presence presence) {
         try {
             Presence newPresence = presenceService.create(presence);
             return ResponseEntity.ok(newPresence);
         } catch (Exception e) {
+            log.error(e.getMessage());
             return ResponseEntity.badRequest().body("Bad request");
         }
     }

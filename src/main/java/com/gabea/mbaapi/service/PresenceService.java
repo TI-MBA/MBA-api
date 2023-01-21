@@ -75,4 +75,6 @@ public class PresenceService {
         userList.forEach(user -> presenceList.add(new Presence(presenceType, rehearsal,  user)));
         return presenceRepository.saveAll(presenceList);
     }
+
+
 }

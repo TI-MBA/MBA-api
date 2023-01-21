@@ -3,8 +3,8 @@ package com.gabea.mbaapi.controller;
 import com.gabea.mbaapi.exceptions.EmailExistsException;
 import com.gabea.mbaapi.exceptions.IdNotFoundException;
 import com.gabea.mbaapi.exceptions.NoUsersFoundException;
-import com.gabea.mbaapi.model.dto.UserAuthDto;
-import com.gabea.mbaapi.model.dto.UserPropertiesDto;
+import com.gabea.mbaapi.model.dto.impl.UserAuthDto;
+import com.gabea.mbaapi.model.dto.impl.UserPropertiesDto;
 import com.gabea.mbaapi.model.entities.User;
 import com.gabea.mbaapi.service.UserService;
 import lombok.RequiredArgsConstructor;
@@ -13,7 +13,6 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;

@@ -1,4 +1,4 @@
-package com.gabea.mbaapi.model.dto;
+package com.gabea.mbaapi.model.dto.impl;
 
 import com.gabea.mbaapi.model.entities.User;
 import com.gabea.mbaapi.model.enums.InstrumentEnum;

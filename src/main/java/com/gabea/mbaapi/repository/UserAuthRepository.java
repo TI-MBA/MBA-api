@@ -1,6 +1,7 @@
 package com.gabea.mbaapi.repository;
 
 import com.gabea.mbaapi.model.dto.SimpleUserDto;
+import com.gabea.mbaapi.model.dto.UserPresenceCountDto;
 import com.gabea.mbaapi.model.dto.UserPresenceDto;
 import com.gabea.mbaapi.model.entities.User;
 import org.springframework.data.jpa.repository.JpaRepository;

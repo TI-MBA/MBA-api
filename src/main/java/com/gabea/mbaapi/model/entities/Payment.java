@@ -34,7 +34,7 @@ public class Payment {
     @Column(name = "updated_at")
     private Instant updatedAt;
 
-    @ManyToOne
+    @ManyToOne()
     @JoinColumn(name = "user_auth_id")
     @JsonBackReference
     private User user;

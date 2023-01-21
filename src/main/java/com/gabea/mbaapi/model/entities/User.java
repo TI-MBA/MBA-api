@@ -1,6 +1,7 @@
 package com.gabea.mbaapi.model.entities;
 
-import com.fasterxml.jackson.annotation.*;
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.gabea.mbaapi.model.enums.InstrumentEnum;
 import com.gabea.mbaapi.model.enums.SituationEnum;
 import lombok.*;
@@ -65,7 +66,7 @@ public class User {
     @JsonBackReference
     private List<Presence> presenceList = new ArrayList<>();
 
-    @ManyToMany(fetch = FetchType.LAZY, cascade = { CascadeType.DETACH, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.PERSIST })
+    @ManyToMany(fetch = FetchType.EAGER, cascade = { CascadeType.DETACH, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.PERSIST })
     @JoinTable(name = "user_roles",
             joinColumns = @JoinColumn(name = "user_auth_id", referencedColumnName = "id"),
             inverseJoinColumns = @JoinColumn(name = "role_id", referencedColumnName = "id"))
@@ -74,6 +75,20 @@ public class User {
 
 
     public User(String email, String password, Collection<? extends GrantedAuthority> mapRolesToAuthorities) {
+    }
+
+    public User(int id, String email, String password, InstrumentEnum instrument, String name, SituationEnum situation, boolean isActive, boolean isAssociated, Instant createdAt, Instant updatedAt, List<Presence> presenceList) {
+        this.id = id;
+        this.email = email;
+        this.password = password;
+        this.instrument = instrument;
+        this.name = name;
+        this.situation = situation;
+        this.isActive = isActive;
+        this.isAssociated = isAssociated;
+        this.createdAt = createdAt;
+        this.updatedAt = updatedAt;
+        this.presenceList = presenceList;
     }
 
     public Set<Role> setRolesByAdmin() {
@@ -91,7 +106,7 @@ public class User {
                 this.roles.add(new Role("ROLE_ROLL_CALL"));
                 break;
             case 4:
-                this.roles.add(new Role("ROLE_EVENTS"));
+                this.roles.add(new Role("ROLE_MASTERY"));
                 break;
             default:
                 this.roles.add(new Role("UNDEFINED"));
