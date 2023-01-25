@@ -21,6 +21,6 @@ public interface RehearsalInformationRepository extends JpaRepository<RehearsalI
             "       sum(CASE WHEN type = 2 THEN 1 ELSE 0 END) as observationCount\n" +
             "from joinedRehearsalInformation\n" +
             "where date  >= ?1 and date <= ?2\n" +
-            "group by user_id, instrument, name;", nativeQuery = true)
+            "group by user_id, instrument, name order by name;", nativeQuery = true)
     List<UserPresenceCountDto> findAllUsersWithPresenceCount(Date initialDate, Date finalDate);
 }
