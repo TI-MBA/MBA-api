@@ -17,14 +17,14 @@ public interface PresenceRepository extends JpaRepository<Presence, Integer> {
 
     @Query(value = "SELECT presence.id as id, presence.type as type, ua.name as userName, to_char(r.date at time zone 'UTC', 'yyyy-MM-dd\"T\"HH:mm:ss.SSS') as rehearsalDate FROM presence " +
             "inner join rehearsal r on r.id = presence.rehearsal_id " +
-            "inner join user_auth ua on presence.user_auth_id = ua.id ",
+            "inner join user_auth ua on presence.user_auth_id = ua.id ORDER BY rehearsalDate DESC",
             nativeQuery = true)
     List<PresenceDto> findAllPresences();
 
     @Query(value = "SELECT presence.id as id, presence.type as type, ua.name as userName, to_char(r.date at time zone 'UTC', 'yyyy-MM-dd\"T\"HH:mm:ss.SSS') as rehearsalDate FROM presence " +
             "inner join rehearsal r on r.id = presence.rehearsal_id " +
             "inner join user_auth ua on presence.user_auth_id = ua.id " +
-            "WHERE ua.id = ?1",
+            "WHERE ua.id = ?1 ORDER BY rehearsalDate DESC",
             nativeQuery = true)
     Optional<List<PresenceDto>> findByUserId(long integer);
 
