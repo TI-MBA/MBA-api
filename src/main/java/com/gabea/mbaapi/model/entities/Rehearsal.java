@@ -26,7 +26,7 @@ public class Rehearsal {
     @DateTimeFormat(pattern="yyyy-MM-dd'T'HH:mm:ss.SSS")
     private Date date;
 
-    @OneToMany(mappedBy = "rehearsal")
+    @OneToMany(mappedBy = "rehearsal", cascade = CascadeType.ALL, orphanRemoval = true)
     @JsonIgnore
     private List<Presence> presenceList = new ArrayList<>();
 }
