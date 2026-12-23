@@ -19,6 +19,9 @@ VALUES (3, 0, CURRENT_DATE, 'GABIAROLALTA', 1, true, false, 'Gabia', '1234', 1, 
 insert into user_auth(id, admin_level, created_at, email, instrument, is_active, is_associated, name, password, situation, updated_at)
 VALUES (4, 0, CURRENT_DATE, 'laisegabrielle', 1, true, false, 'Lalau', '1234', 1, CURRENT_DATE);
 
+-- Explicit ids above do not advance H2 2.x identity columns
+ALTER TABLE user_auth ALTER COLUMN id RESTART WITH 100;
+
 -- INSERT REHEARSALS
 insert into rehearsal(id, date) values (1, '2022-10-02');
 insert into rehearsal(id, date) values (2, '2022-11-02');

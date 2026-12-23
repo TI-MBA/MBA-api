@@ -31,3 +31,12 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Local DB backups ###
+backups/
+
+### AWS SAM ###
+.aws-sam/
+
+### Python ###
+__pycache__/

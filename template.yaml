@@ -1,0 +1,59 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: MBA API - Spring Boot on AWS Lambda behind a Function URL
+
+Parameters:
+  DatasourceUrl:
+    Type: String
+    NoEcho: true
+    Description: JDBC URL of the Neon database (direct host, not -pooler)
+  DatasourceUsername:
+    Type: String
+    NoEcho: true
+  DatasourcePassword:
+    Type: String
+    NoEcho: true
+  DefaultPassword:
+    Type: String
+    NoEcho: true
+  DefaultToken:
+    Type: String
+    NoEcho: true
+  CorsAllowedOrigins:
+    Type: String
+    Default: https://mba-web.ti-baquealagoano.workers.dev,https://baque-alagoano.herokuapp.com,http://localhost:*
+    Description: Comma-separated CORS origin patterns
+
+Resources:
+  MbaApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: target/MbaApi-0.0.1-SNAPSHOT-lambda.zip
+      Handler: com.gabea.mbaapi.StreamLambdaHandler::handleRequest
+      Runtime: java21
+      Architectures:
+        - arm64
+      MemorySize: 1024
+      Timeout: 30
+      SnapStart:
+        ApplyOn: PublishedVersions
+      AutoPublishAlias: live
+      # No ReservedConcurrentExecutions: the account limit is 10 and AWS keeps 10 unreserved,
+      # so the account limit itself caps concurrency.
+      FunctionUrlConfig:
+        AuthType: NONE
+        # CORS is handled by Spring (SecurityConfig); configuring it here too would duplicate headers.
+      Environment:
+        Variables:
+          DATASOURCE_URL: !Ref DatasourceUrl
+          DATASOURCE_USERNAME: !Ref DatasourceUsername
+          DATASOURCE_PASSWORD: !Ref DatasourcePassword
+          DEFAULT_PASSWORD: !Ref DefaultPassword
+          DEFAULT_TOKEN: !Ref DefaultToken
+          CORS_ALLOWED_ORIGINS: !Ref CorsAllowedOrigins
+          JAVA_TOOL_OPTIONS: -XX:+TieredCompilation -XX:TieredStopAtLevel=1
+
+Outputs:
+  FunctionUrl:
+    Description: Public HTTPS URL of the API (append api/...)
+    Value: !GetAtt MbaApiFunctionUrl.FunctionUrl

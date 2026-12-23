@@ -5,8 +5,9 @@ import com.fasterxml.jackson.annotation.JsonBackReference;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import com.gabea.mbaapi.model.converter.SqlDateConverter;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 import java.time.Instant;
 import java.util.Date;
 
@@ -26,6 +27,7 @@ public class Payment {
     @Column(name = "payment_value")
     private double paymentValue;
     @Column(columnDefinition="DATE default CURRENT_DATE")
+    @Convert(converter = SqlDateConverter.class)
     private Date paymentDate;
     @Column(name = "date")
     private String date;

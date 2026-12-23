@@ -1,0 +1,11 @@
+# Non-secret deploy defaults. Secrets are passed as --parameter-overrides at deploy time, never stored here.
+version = 0.1
+
+[default.deploy.parameters]
+stack_name = "mba-api"
+# Target AWS account 259627269825 ("Maracatu Baque Alagoano"); never the default CLI profile
+profile = "mba-admin"
+region = "us-east-1"
+capabilities = "CAPABILITY_IAM"
+resolve_s3 = true
+confirm_changeset = true

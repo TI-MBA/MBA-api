@@ -1,7 +1,7 @@
 package com.gabea.mbaapi.service;
 
 import com.gabea.mbaapi.model.dto.UserPresenceCountDto;
-import com.gabea.mbaapi.repository.RehearsalInformationRepository;
+import com.gabea.mbaapi.repository.PresenceRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -12,9 +12,9 @@ import java.util.List;
 @RequiredArgsConstructor
 public class RehearsalInformationService {
 
-    private final RehearsalInformationRepository informationRepository;
+    private final PresenceRepository presenceRepository;
 
     public List<UserPresenceCountDto> findAllUsersWithPresenceCount(Date initialDate, Date finalDate) {
-        return informationRepository.findAllUsersWithPresenceCount(initialDate, finalDate);
+        return presenceRepository.countPresencesByUser(initialDate, finalDate);
     }
 }

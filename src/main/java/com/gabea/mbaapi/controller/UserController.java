@@ -15,7 +15,7 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import java.util.List;
 import java.util.NoSuchElementException;
 
@@ -96,7 +96,7 @@ public class UserController {
         } catch (NoSuchElementException e) {
             return new ResponseEntity<>("No Role found", HttpStatus.BAD_REQUEST);
         } catch (EmailExistsException e) {
-            return new ResponseEntity<>(e.getMessage(), e.getStatus());
+            return new ResponseEntity<>(e.getMessage(), e.getStatusCode());
         } catch (Exception e) {
             log.warn(e.getMessage(), e.getCause());
             return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
